@@ -598,7 +598,7 @@ function renderLoanTxTable() {
     const sumExp = list.reduce((s, r) => s + r.expect, 0);
     const sumRecv = list.reduce((s, r) => s + (r.recvAmt || 0), 0);
     document.getElementById('loan-tx-table').innerHTML = `
-        <thead><tr><th>รอบ BSL</th><th>ลูกหนี้</th><th>รายละเอียด</th><th>วันคาดรับ</th><th>ยอดตามใบแจ้งหนี้</th>
+        <thead><tr><th>รอบเงินเข้า</th><th>ลูกหนี้</th><th>รายละเอียด</th><th>วันคาดรับ</th><th>ยอดตามใบแจ้งหนี้</th>
             <th>วันเงินเข้า</th><th>ยอดเงินเข้า</th><th>วันล่าช้า</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead>
         <tbody>${body || '<tr><td colspan="10" class="ctr text-slate-400 p-6">ไม่มีรายการตามตัวกรองที่เลือก</td></tr>'}</tbody>
         <tfoot><tr><td colspan="4">รวม ${list.length} รายการ (ไม่นับยอดที่เลื่อนจ่าย)</td>
@@ -620,11 +620,11 @@ async function loanTxExcel() {
         if (btn) btn.disabled = true;
         if (typeof XLSX === 'undefined') await loanLoadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
         const f = loanFilteredTx();
-        const head = ['รอบ BSL', 'ลูกหนี้', 'รายละเอียด', 'วันคาดรับ', 'ยอดตามใบแจ้งหนี้', 'วันเงินเข้า', 'ยอดเงินเข้า', 'ผลต่าง', 'วันล่าช้า', 'สถานะ', 'หมายเหตุ'];
+        const head = ['รอบเงินเข้า', 'ลูกหนี้', 'รายละเอียด', 'วันคาดรับ', 'ยอดตามใบแจ้งหนี้', 'วันเงินเข้า', 'ยอดเงินเข้า', 'ผลต่าง', 'วันล่าช้า', 'สถานะ', 'หมายเหตุ'];
         const aoa = [
             ['บริษัท รถเจาะไทย จำกัด'],
-            ['รายการรับเงินจากลูกหนี้ BSL (Loan)'],
-            [`รอบ: ${f.cycLabel}   สถานะ: ${f.stLabel}   ข้อมูล ณ วันที่ ${loanThaiDate(LOAN.today)}`],
+            ['รายการรับเงินจากลูกหนี้'],
+            [`รอบเงินเข้า: ${f.cycLabel}   สถานะ: ${f.stLabel}   ข้อมูล ณ วันที่ ${loanThaiDate(LOAN.today)}`],
             [],
             head
         ];
@@ -701,10 +701,9 @@ function loanTxPDF() {
     <div class="row"><div class="line"></div><div class="title">ThaiDrill</div><div class="line"></div></div>
     <div class="fin">Finance</div></div>
   <div class="strip1"></div><div class="strip2"></div>
-  <h1>รายการรับเงินจากลูกหนี้ BSL (Loan)</h1>
-  <div class="sub">บริษัท รถเจาะไทย จำกัด รอบ ${loanEsc(f.cycLabel)} สถานะ ${loanEsc(f.stLabel)} ข้อมูล ณ วันที่ ${loanThaiDate(LOAN.today)}</div>
+  <h1>รายการรับเงินจากลูกหนี้</h1>
   <table>
-    <thead><tr><th>รอบ BSL</th><th>ลูกหนี้</th><th>รายละเอียด</th><th>วันคาดรับ</th><th>ยอดตามใบแจ้งหนี้</th>
+    <thead><tr><th>รอบเงินเข้า</th><th>ลูกหนี้</th><th>รายละเอียด</th><th>วันคาดรับ</th><th>ยอดตามใบแจ้งหนี้</th>
       <th>วันเงินเข้า</th><th>ยอดเงินเข้า</th><th>วันล่าช้า</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead>
     <tbody>${rows || '<tr><td colspan="10" class="ctr">ไม่มีรายการตามตัวกรองที่เลือก</td></tr>'}</tbody>
     <tfoot><tr><td colspan="4">รวม ${f.list.length} รายการ (ไม่นับยอดที่เลื่อนจ่าย)</td>
